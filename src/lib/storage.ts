@@ -91,3 +91,12 @@ export function listDueCardsForDeck(deckId: string) {
     const now = Date.now()
     return loadDB().cards.filter(c => c.deckId === deckId && (!c.nextReviewAt || c.nextReviewAt <= now))
 }
+
+export function listDueCardsAll() {
+    const now = Date.now()
+    return loadDB().cards.filter(c => !c.nextReviewAt || c.nextReviewAt <= now)
+}
+
+export function countDueCardsForDeck(deckId: string) {
+    return listDueCardsForDeck(deckId).length
+}

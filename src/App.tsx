@@ -10,7 +10,8 @@ function parseHash(): Route {
     if (!hash || hash === '/') return { name: 'home' }
     const parts = hash.split('/').filter(Boolean)
     if (parts[0] === 'deck' && parts[1]) return { name: 'deck', params: { id: parts[1] } }
-    if (parts[0] === 'study' && parts[1]) return { name: 'study', params: { id: parts[1] } }
+    if (parts[0] === 'study' && parts[1] === 'all') return { name: 'study', params: { scope: 'all' } }
+    if (parts[0] === 'study' && parts[1]) return { name: 'study', params: { scope: 'deck', id: parts[1] } }
     return { name: 'home' }
 }
 
@@ -32,7 +33,9 @@ export default function App() {
             <main>
                 {route.name === 'home' && <Home />}
                 {route.name === 'deck' && route.params && <DeckPage id={route.params.id} />}
-                {route.name === 'study' && route.params && <StudyPage id={route.params.id} />}
+                {route.name === 'study' && route.params && (
+                    <StudyPage scope={route.params.scope === 'all' ? 'all' : 'deck'} id={route.params.id} />
+                )}
             </main>
         </div>
     )
