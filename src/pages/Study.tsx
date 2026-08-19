@@ -18,9 +18,11 @@ export default function StudyPage({ id, scope = 'deck' }: { id?: string; scope?:
         setRevealed(false)
     }, [id, scope])
 
-    if (!queue.length) return <div>No due cards right now.</div>
-
     const card = queue[index]
+
+    function reveal() {
+        setRevealed(true)
+    }
 
     function next() {
         const updated = { ...card }
@@ -38,6 +40,21 @@ export default function StudyPage({ id, scope = 'deck' }: { id?: string; scope?:
         }
     }
 
+    useEffect(() => {
+        if (!card) return
+        function onKeyDown(e: KeyboardEvent) {
+            if (e.code === 'Space' || e.key === 'Enter') {
+                e.preventDefault()
+                if (!revealed) reveal()
+                else next()
+            }
+        }
+        window.addEventListener('keydown', onKeyDown)
+        return () => window.removeEventListener('keydown', onKeyDown)
+    })
+
+    if (!card) return <div>No due cards right now.</div>
+
     return (
         <div>
             <h2>Study session</h2>
@@ -50,10 +67,10 @@ export default function StudyPage({ id, scope = 'deck' }: { id?: string; scope?:
                 {revealed ? (
                     <>
                         <div className="back">{card.back}</div>
-                        <button className="btn" onClick={next}>Next</button>
+                        <button className="btn" onClick={next} autoFocus>Next (Space)</button>
                     </>
                 ) : (
-                    <button className="btn" onClick={() => setRevealed(true)}>Reveal</button>
+                    <button className="btn" onClick={reveal} autoFocus>Reveal (Space)</button>
                 )}
             </div>
         </div>
