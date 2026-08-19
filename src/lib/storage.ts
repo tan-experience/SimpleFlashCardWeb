@@ -79,6 +79,13 @@ export function updateCard(updated: Card) {
     if (idx >= 0) { db.cards[idx] = updated; saveDB(db) }
 }
 
+export function deleteCard(cardId: string) {
+    const db = loadDB()
+    db.cards = db.cards.filter(c => c.id !== cardId)
+    db.logs = db.logs.filter(l => l.cardId !== cardId)
+    saveDB(db)
+}
+
 export function addReviewLog(cardId: string, rating: number) {
     const db = loadDB()
     const log = { id: genId('log_'), cardId, rating, timestamp: Date.now() }
