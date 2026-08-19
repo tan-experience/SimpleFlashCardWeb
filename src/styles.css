@@ -2,14 +2,44 @@
     --bg: linear-gradient(180deg, #f7f9ff, #fbfdff);
     --muted: #6b7280;
     --card: #ffffff;
+    --text: #0f1724;
+    --border: #e6edf8;
     --accent-1: #0b5cff;
     --accent-2: #7b61ff;
     --glass: rgba(255, 255, 255, 0.8);
     --radius: 12px;
 }
 
+[data-theme="dark"] {
+    --bg: linear-gradient(180deg, #0b0f1a, #0f1420);
+    --muted: #9aa4b2;
+    --card: #161c2b;
+    --text: #e8ecf5;
+    --border: #2a3248;
+    --accent-1: #5b8fff;
+    --accent-2: #9d8bff;
+    --glass: rgba(22, 28, 43, 0.8);
+}
+
 * {
     box-sizing: border-box
+}
+
+a,
+button,
+input,
+textarea,
+[tabindex] {
+    outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--accent-1);
+    outline-offset: 2px;
 }
 
 html,
@@ -22,7 +52,7 @@ body {
     margin: 0;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
     background: var(--bg);
-    color: #0f1724;
+    color: var(--text);
     -webkit-font-smoothing: antialiased
 }
 
@@ -64,6 +94,20 @@ body {
     color: rgba(255, 255, 255, 0.95);
     text-decoration: none;
     margin-left: 14px
+}
+
+.theme-toggle {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    border-radius: 999px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.26);
 }
 
 .app main {
@@ -120,7 +164,9 @@ body {
     flex: 1;
     padding: 8px 10px;
     border-radius: 8px;
-    border: 1px solid #e6edf8
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text)
 }
 
 .form button {
@@ -179,7 +225,9 @@ body {
     width: 100%;
     padding: 10px;
     border-radius: 8px;
-    border: 1px solid #e9f0ff;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
     resize: vertical
 }
 
@@ -209,7 +257,7 @@ body {
 
 .card .back {
     margin-top: 10px;
-    color: #0f1724
+    color: var(--text)
 }
 
 button.btn {

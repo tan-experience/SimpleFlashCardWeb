@@ -79,6 +79,13 @@ export function updateCard(updated: Card) {
     if (idx >= 0) { db.cards[idx] = updated; saveDB(db) }
 }
 
+export function deleteCard(cardId: string) {
+    const db = loadDB()
+    db.cards = db.cards.filter(c => c.id !== cardId)
+    db.logs = db.logs.filter(l => l.cardId !== cardId)
+    saveDB(db)
+}
+
 export function addReviewLog(cardId: string, rating: number) {
     const db = loadDB()
     const log = { id: genId('log_'), cardId, rating, timestamp: Date.now() }
@@ -90,4 +97,13 @@ export function addReviewLog(cardId: string, rating: number) {
 export function listDueCardsForDeck(deckId: string) {
     const now = Date.now()
     return loadDB().cards.filter(c => c.deckId === deckId && (!c.nextReviewAt || c.nextReviewAt <= now))
+}
+
+export function listDueCardsAll() {
+    const now = Date.now()
+    return loadDB().cards.filter(c => !c.nextReviewAt || c.nextReviewAt <= now)
+}
+
+export function countDueCardsForDeck(deckId: string) {
+    return listDueCardsForDeck(deckId).length
 }
