@@ -43,12 +43,22 @@ export default function DeckPage({ id }: { id: string }) {
         <div>
             {editing ? (
                 <div style={{ marginBottom: 12 }}>
-                    <input value={titleInput} onChange={e => setTitleInput(e.target.value)} style={{ padding: 8, fontSize: 18, width: '100%', marginBottom: 8 }} />
-                    <textarea value={descInput} onChange={e => setDescInput(e.target.value)} style={{ width: '100%', padding: 8, height: 80 }} />
+                    <input
+                        value={titleInput}
+                        onChange={e => setTitleInput(e.target.value)}
+                        style={{ padding: 8, fontSize: 18, width: '100%', marginBottom: 8 }}
+                        aria-label="Deck title"
+                    />
+                    <textarea
+                        value={descInput}
+                        onChange={e => setDescInput(e.target.value)}
+                        style={{ width: '100%', padding: 8, height: 80 }}
+                        aria-label="Deck description"
+                    />
                     <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
                         <button className="btn" onClick={saveDeck}>Save</button>
                         <button onClick={() => { setEditing(false); setTitleInput(deck.title); setDescInput(deck.description ?? '') }}>Cancel</button>
-                        <button onClick={removeDeck} style={{ marginLeft: 'auto', background: '#ff5959', color: '#fff', borderRadius: 8, padding: '8px 12px' }}>Delete deck</button>
+                        <button onClick={removeDeck} aria-label="Delete deck" style={{ marginLeft: 'auto', background: '#ff5959', color: '#fff', borderRadius: 8, padding: '8px 12px' }}>Delete deck</button>
                     </div>
                 </div>
             ) : (

@@ -15,8 +15,19 @@ function parseHash(): Route {
     return { name: 'home' }
 }
 
+type Theme = 'light' | 'dark'
+
+const THEME_KEY = 'sfc:theme'
+
+function getInitialTheme(): Theme {
+    const stored = localStorage.getItem(THEME_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function App() {
     const [route, setRoute] = useState<Route>(parseHash())
+    const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
     useEffect(() => {
         const onHash = () => setRoute(parseHash())
@@ -24,10 +35,22 @@ export default function App() {
         return () => window.removeEventListener('hashchange', onHash)
     }, [])
 
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme)
+        localStorage.setItem(THEME_KEY, theme)
+    }, [theme])
+
     return (
         <div className="app">
             <header>
                 <h2>Simple Flashcard</h2>
+                <button
+                    className="theme-toggle"
+                    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                    onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+                >
+                    {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+                </button>
             </header>
 
             <main>

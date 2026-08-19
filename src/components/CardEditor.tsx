@@ -13,8 +13,8 @@ export default function CardEditor({ onSave }: { onSave: (front: string, back: s
 
     return (
         <div className="card-editor">
-            <textarea value={front} onChange={e => setFront(e.target.value)} placeholder="Front" />
-            <textarea value={back} onChange={e => setBack(e.target.value)} placeholder="Back" />
+            <textarea value={front} onChange={e => setFront(e.target.value)} placeholder="Front" aria-label="Card front" />
+            <textarea value={back} onChange={e => setBack(e.target.value)} placeholder="Back" aria-label="Card back" />
             <button onClick={save}>Save Card</button>
         </div>
     )

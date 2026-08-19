@@ -39,7 +39,12 @@ export default function Home() {
                     })}
                 </ul>
                 <div className="form">
-                    <input value={newDeck} onChange={e => setNewDeck(e.target.value)} placeholder="New deck title" />
+                    <input
+                        value={newDeck}
+                        onChange={e => setNewDeck(e.target.value)}
+                        placeholder="New deck title"
+                        aria-label="New deck title"
+                    />
                     <button onClick={addDeck}>Add deck</button>
                 </div>
             </section>
